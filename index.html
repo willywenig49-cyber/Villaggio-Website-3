@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ristorante Villaggio – Italienische Küche in Aumühle</title>
+<meta name="description" content="Ristorante Villaggio in Aumühle: italienische Küche von Olivio Petrosan im Sachsenwald. Pizza, Pasta und die hausgemachten Porcini-Ravioli.">
+<meta property="og:title" content="Ristorante Villaggio – Aumühle">
+<meta property="og:description" content="Italienische Küche im Sachsenwald: Pizza, Pasta und die hausgemachten Porcini-Ravioli von Olivio Petrosan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  :root{
+    --parchment:#F1ECDE;
+    --parchment-deep:#E7DFC8;
+    --pine:#25341F;
+    --pine-deep:#1A2616;
+    --rust:#9C5030;
+    --rust-light:#B8683F;
+    --gold:#C69A3A;
+    --ink:#241F18;
+    --sage:#7C8261;
+    --cream:#F6F2E7;
+    --max-w:1180px;
+    --r-lg:20px;
+    --r-pill:999px;
+  }
+
+  html{ scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; }
+  }
+
+  body{
+    font-family:'Space Grotesk', sans-serif;
+    background:var(--parchment);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  section[id]{ scroll-margin-top:90px; }
+
+  h1,h2,h3{ font-family:'Space Grotesk', sans-serif; font-weight:700; line-height:1.05; letter-spacing:-0.02em; }
+
+  a{ color:inherit; }
+
+  .wrap{ max-width:var(--max-w); margin:0 auto; padding:0 24px; }
+
+  .eyebrow{
+    font-size:0.78rem;
+    font-weight:600;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--rust);
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    margin-bottom:14px;
+  }
+  .eyebrow::before{ content:''; width:8px; height:8px; border-radius:2px; background:currentColor; flex-shrink:0; }
+  .eyebrow.on-dark{ color:var(--gold); }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:500;
+    font-size:0.92rem;
+    padding:14px 28px;
+    border-radius:var(--r-pill);
+    text-decoration:none;
+    border:1.5px solid transparent;
+    transition:transform 0.25s ease, background 0.25s ease;
+    cursor:pointer;
+  }
+  .btn-solid{ background:var(--rust); color:var(--cream); }
+  .btn-solid:hover{ background:var(--rust-light); transform:translateY(-2px); }
+  .btn-outline{ border-color:currentColor; color:inherit; background:transparent; }
+  .btn-outline:hover{ background:rgba(0,0,0,0.06); transform:translateY(-2px); }
+
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--gold);
+    outline-offset:3px;
+  }
+
+  /* Header */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(241,236,222,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid rgba(36,31,24,0.08);
+    transition:box-shadow .3s ease;
+  }
+  header.scrolled{ box-shadow:0 4px 20px rgba(36,31,24,0.1); }
+  .nav-inner{ display:flex; align-items:center; justify-content:space-between; padding:16px 24px; max-width:var(--max-w); margin:0 auto; position:relative; }
+  .brand{ display:flex; align-items:center; gap:10px; font-weight:700; font-size:1.2rem; text-decoration:none; color:var(--ink); letter-spacing:-0.01em; }
+  .brand-mark{ width:14px; height:14px; border-radius:4px; background:var(--rust); display:inline-block; flex-shrink:0; }
+  .nav-links{ display:flex; gap:32px; list-style:none; font-size:0.95rem; font-weight:500; }
+  .nav-links a{ text-decoration:none; position:relative; padding-bottom:3px; }
+  .nav-links a::after{ content:''; position:absolute; left:0; right:0; bottom:0; height:1px; background:var(--rust); transform:scaleX(0); transform-origin:right; transition:transform .3s ease; }
+  .nav-links a:hover::after{ transform:scaleX(1); transform-origin:left; }
+  .nav-right{ display:flex; align-items:center; gap:14px; }
+  .nav-toggle{ display:none; background:none; border:none; cursor:pointer; padding:6px; }
+  .nav-toggle span{ display:block; width:22px; height:2px; background:var(--ink); margin:5px 0; transition:.3s; }
+  .nav-toggle.active span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+  .nav-toggle.active span:nth-child(2){ opacity:0; }
+  .nav-toggle.active span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+
+  /* Hero */
+  .hero{
+    background:radial-gradient(circle at 100% 0%, var(--pine-deep), var(--pine) 60%);
+    color:var(--cream);
+    padding:120px 24px 100px;
+  }
+  .hero-inner{ max-width:var(--max-w); margin:0 auto; }
+  .hero h1{ font-size:clamp(2.8rem, 6.5vw, 5rem); margin-bottom:20px; }
+  .hero .tagline{ font-weight:400; font-size:clamp(1.05rem,2.2vw,1.35rem); max-width:38ch; color:var(--parchment); margin-bottom:36px; opacity:0.9; }
+  .hero-meta{ display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:40px; }
+  .chip{ display:inline-flex; align-items:center; gap:6px; background:rgba(198,154,58,0.16); color:var(--gold); padding:9px 18px; border-radius:var(--r-pill); font-size:0.85rem; font-weight:500; }
+  .hero-cta{ display:flex; flex-wrap:wrap; gap:16px; margin-bottom:28px; }
+  .hero-address{ font-size:0.9rem; color:rgba(246,242,231,0.65); }
+
+  /* Reveal */
+  .reveal{ opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.is-visible{ opacity:1; transform:none; }
+
+  section.block{ padding:100px 24px; }
+  .section-head{ max-width:640px; margin-bottom:56px; }
+  .section-head h2{ font-size:clamp(1.9rem,3.6vw,2.7rem); }
+
+  /* Story */
+  .story{ background:var(--parchment); }
+  .story-grid{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:48px; align-items:start; max-width:var(--max-w); margin:0 auto; }
+  .story p{ max-width:52ch; margin-bottom:20px; font-size:1.05rem; }
+  .story-line{ font-weight:700; font-size:1.4rem; letter-spacing:-0.01em; color:var(--rust); border-left:4px solid var(--rust); padding-left:20px; margin:32px 0; line-height:1.3; }
+  .story-credit{ font-size:0.85rem; letter-spacing:.03em; color:var(--sage); font-weight:500; }
+  .story-aside{ background:var(--parchment-deep); border-radius:var(--r-lg); padding:36px; }
+  .story-aside .aside-label{ font-size:0.78rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--sage); margin-bottom:20px; }
+  .story-fact{ display:flex; justify-content:space-between; gap:16px; padding:14px 0; border-bottom:1px solid rgba(36,31,24,0.1); font-size:0.92rem; }
+  .story-fact:last-child{ border-bottom:none; }
+  .story-fact dt{ font-size:0.82rem; color:var(--sage); }
+  .story-fact dd{ font-weight:600; text-align:right; }
+
+  /* Signature dish */
+  .signature{ background:var(--pine); color:var(--cream); }
+  .sig-inner{ max-width:640px; margin:0 auto; }
+  .sig-dish{ font-size:clamp(1.8rem,3.6vw,2.6rem); color:var(--gold); margin-bottom:18px; }
+  .sig-text p{ font-size:1.05rem; color:rgba(246,242,231,0.88); margin-bottom:16px; }
+  .sig-caption{ font-size:0.82rem; color:rgba(198,154,58,0.85); font-weight:500; }
+
+  /* Menu */
+  .menu{ background:var(--parchment); }
+  .menu-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; max-width:var(--max-w); margin:0 auto 28px; }
+  .menu-card{ background:var(--cream); border-radius:var(--r-lg); padding:28px 24px; box-shadow:0 1px 3px rgba(36,31,24,0.06); transition:transform .3s ease, box-shadow .3s ease; }
+  .menu-card:hover{ transform:translateY(-6px); box-shadow:0 16px 32px rgba(36,31,24,0.1); }
+  .menu-card h3{ font-size:1.05rem; margin-bottom:14px; color:var(--rust); }
+  .menu-card ul{ list-style:none; font-size:0.93rem; }
+  .menu-card li{ padding:6px 0; }
+  .menu-note{ max-width:var(--max-w); margin:0 auto; display:flex; align-items:center; gap:9px; font-size:0.85rem; color:var(--sage); font-weight:500; }
+  .menu-note::before{ content:''; width:7px; height:7px; border-radius:2px; background:var(--sage); flex-shrink:0; }
+
+  /* Reviews */
+  .reviews{ background:var(--rust); color:var(--cream); text-align:center; }
+  .reviews .section-head{ margin-left:auto; margin-right:auto; text-align:center; }
+  .rating-big{ font-size:clamp(3.2rem,9vw,6rem); font-weight:700; letter-spacing:-0.03em; }
+  .review-text{ max-width:56ch; margin:24px auto 0; font-size:1.1rem; color:rgba(246,242,231,0.92); }
+  .review-sub{ font-size:0.82rem; margin-top:18px; color:rgba(246,242,231,0.7); font-weight:500; }
+
+  /* Contact */
+  .contact{ background:var(--parchment); }
+  .contact-grid{ display:grid; grid-template-columns:1fr 1fr; gap:48px; max-width:var(--max-w); margin:0 auto; align-items:start; }
+  .hours-table{ width:100%; border-collapse:collapse; font-size:0.95rem; margin:24px 0 32px; }
+  .hours-table td{ padding:10px 0; border-bottom:1px solid rgba(36,31,24,0.1); }
+  .hours-table td:last-child{ text-align:right; font-weight:500; }
+  .hours-table tr.closed td:last-child{ color:var(--rust); }
+  .contact-card{ background:var(--pine); color:var(--cream); padding:40px; border-radius:var(--r-lg); }
+  .contact-line{ display:flex; gap:12px; align-items:baseline; margin-bottom:18px; font-size:1.05rem; }
+  .contact-line span.label{ font-size:0.72rem; font-weight:600; text-transform:uppercase; color:var(--gold); letter-spacing:.08em; min-width:66px; }
+  .contact-line a{ text-decoration:none; }
+  .contact-line a:hover{ text-decoration:underline; }
+
+  /* Footer */
+  footer{ background:var(--pine-deep); color:rgba(246,242,231,0.6); padding:40px 24px; text-align:center; font-size:0.85rem; }
+  footer .draft-note{ margin-top:10px; font-size:0.72rem; letter-spacing:.03em; color:rgba(246,242,231,0.35); }
+
+  @media (max-width:860px){
+    .nav-links{ display:none; position:absolute; top:100%; left:0; right:0; background:var(--parchment); flex-direction:column; padding:20px 24px; gap:18px; border-bottom:1px solid rgba(36,31,24,.1); }
+    .nav-links.open{ display:flex; }
+    .nav-toggle{ display:block; }
+    .story-grid, .contact-grid{ grid-template-columns:1fr; }
+    .menu-grid{ grid-template-columns:repeat(2,1fr); }
+    section.block{ padding:70px 20px; }
+  }
+  @media (max-width:520px){
+    .menu-grid{ grid-template-columns:1fr; }
+    .hero{ padding:100px 20px 70px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <a href="#top" class="brand"><span class="brand-mark"></span>Villaggio</a>
+    <ul class="nav-links">
+      <li><a href="#geschichte">Geschichte</a></li>
+      <li><a href="#kueche">Küche</a></li>
+      <li><a href="#speisekarte">Speisekarte</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="tel:+4941049180013" class="btn btn-solid" style="padding:10px 22px;">Reservieren</a>
+      <button class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow on-dark">Neu im Sachsenwald · Aumühle</p>
+      <h1>Ristorante<br>Villaggio</h1>
+      <p class="tagline">Italienische Küche mit Wurzeln in Reinbek – seit diesem Frühjahr zu Hause im Sachsenwald.</p>
+      <div class="hero-meta">
+        <span class="chip">★ 4,8 · 38 Bewertungen</span>
+        <span class="chip">Di Ruhetag · Mi–Mo 12–22 Uhr</span>
+      </div>
+      <div class="hero-cta">
+        <a href="tel:+4941049180013" class="btn btn-solid">Tisch reservieren</a>
+        <a href="https://www.google.com/maps/place/?q=place_id:ChIJrRPN2p7xsUcRtTT-jjP_V7A" target="_blank" rel="noopener" class="btn btn-outline">Anfahrt</a>
+      </div>
+      <p class="hero-address">Sachsenwaldstraße 18 · 21521 Aumühle</p>
+    </div>
+  </section>
+
+  <section class="block story" id="geschichte">
+    <div class="story-grid">
+      <div class="reveal">
+        <p class="eyebrow">Unsere Geschichte</p>
+        <h2>Von Reinbek in den Sachsenwald</h2>
+        <p>Olivio Petrosan kocht seit Jahren mit Leidenschaft italienisch – zuletzt im „La Villa&quot; und in der „La Villetta&quot; in Reinbek. Seit diesem Frühjahr hat er mit seinem Team eine neue Heimat gefunden: das Sport- und Jugendheim des TuS Aumühle-Wohltorf, direkt neben den Tennisplätzen.</p>
+        <p class="story-line">Der Garten wächst noch.<br>Die Küche steht schon lange.</p>
+        <p class="story-credit">Am Herd: Olivio Petrosan &amp; Francesco</p>
+      </div>
+      <div class="story-aside reveal">
+        <p class="aside-label">Auf einen Blick</p>
+        <dl>
+          <div class="story-fact"><dt>Küche</dt><dd>Italienisch, mediterran</dd></div>
+          <div class="story-fact"><dt>Eröffnet</dt><dd>Frühjahr 2026</dd></div>
+          <div class="story-fact"><dt>Lage</dt><dd>Am Sportplatz TuS Aumühle-Wohltorf</dd></div>
+          <div class="story-fact"><dt>Bewertung</dt><dd>4,8 ★ (38)</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="block signature" id="kueche">
+    <div class="sig-inner reveal">
+      <p class="eyebrow on-dark">Aus der Küche</p>
+      <h2 class="sig-dish">Porcini-Ravioli in Trüffelsauce</h2>
+      <div class="sig-text">
+        <p>Hausgemachte Ravioli, gefüllt mit Steinpilzen, in einer Trüffelsauce, die schon jetzt für Gesprächsstoff sorgt – neben Pizza, Pasta und mediterranen Klassikern aus Olivios Küche.</p>
+      </div>
+      <p class="sig-caption">So beschreiben es Gäste in ihren Google-Bewertungen</p>
+    </div>
+  </section>
+
+  <section class="block menu" id="speisekarte">
+    <div class="section-head reveal">
+      <p class="eyebrow">Speisekarte</p>
+      <h2>Pizza, Pasta &amp; mehr</h2>
+    </div>
+    <div class="menu-grid reveal">
+      <div class="menu-card">
+        <h3>Antipasti</h3>
+        <ul><li>Bruschetta al Pomodoro</li><li>Caprese</li><li>Vitello Tonnato</li></ul>
+      </div>
+      <div class="menu-card">
+        <h3>Pasta</h3>
+        <ul><li>Porcini-Ravioli (Hausspezialität)</li><li>Spaghetti alle Vongole</li><li>Tagliatelle al Ragù</li></ul>
+      </div>
+      <div class="menu-card">
+        <h3>Pizza</h3>
+        <ul><li>Margherita</li><li>Diavola</li><li>Quattro Formaggi</li></ul>
+      </div>
+      <div class="menu-card">
+        <h3>Dolci</h3>
+        <ul><li>Tiramisù</li><li>Panna Cotta</li></ul>
+      </div>
+    </div>
+    <p class="menu-note reveal">Platzhalter-Auswahl für diesen Entwurf – wird vor dem Livegang durch eure aktuelle Karte ersetzt.</p>
+  </section>
+
+  <section class="block reviews">
+    <div class="section-head reveal">
+      <p class="eyebrow on-dark">Was Gäste sagen</p>
+      <div class="rating-big">4,8 ★</div>
+      <p class="review-text">Besonders häufig genannt: frische Zutaten, aufmerksamer Service und die spürbare Leidenschaft von Olivio und Francesco in der Küche.</p>
+      <p class="review-sub">38 Bewertungen bei Google</p>
+    </div>
+  </section>
+
+  <section class="block contact" id="kontakt">
+    <div class="contact-grid">
+      <div class="reveal">
+        <p class="eyebrow">Besuch uns</p>
+        <h2>Reservieren &amp; Anfahrt</h2>
+        <table class="hours-table">
+          <tr><td>Montag</td><td>12–22 Uhr</td></tr>
+          <tr class="closed"><td>Dienstag</td><td>Ruhetag</td></tr>
+          <tr><td>Mittwoch</td><td>12–22 Uhr</td></tr>
+          <tr><td>Donnerstag</td><td>12–22 Uhr</td></tr>
+          <tr><td>Freitag</td><td>12–22 Uhr</td></tr>
+          <tr><td>Samstag</td><td>12–22 Uhr</td></tr>
+          <tr><td>Sonntag</td><td>12–22 Uhr</td></tr>
+        </table>
+        <a href="https://www.google.com/maps/place/?q=place_id:ChIJrRPN2p7xsUcRtTT-jjP_V7A" target="_blank" rel="noopener" class="btn btn-outline" style="border-color:var(--ink);">In Google Maps öffnen</a>
+      </div>
+      <div class="contact-card reveal">
+        <div class="contact-line"><span class="label">Adresse</span><span>Sachsenwaldstraße 18<br>21521 Aumühle</span></div>
+        <div class="contact-line"><span class="label">Telefon</span><a href="tel:+4941049180013">+49 4104 9180013</a></div>
+        <a href="tel:+4941049180013" class="btn btn-solid" style="margin-top:8px;">Jetzt anrufen</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Ristorante Villaggio · Sachsenwaldstraße 18 · 21521 Aumühle · +49 4104 9180013</p>
+  <p class="draft-note">Website-Entwurf</p>
+</footer>
+
+<script>
+  var navToggle = document.querySelector('.nav-toggle');
+  var navLinks = document.querySelector('.nav-links');
+  navToggle.addEventListener('click', function(){
+    var isOpen = navLinks.classList.toggle('open');
+    navToggle.classList.toggle('active', isOpen);
+    navToggle.setAttribute('aria-expanded', isOpen);
+  });
+  navLinks.querySelectorAll('a').forEach(function(link){
+    link.addEventListener('click', function(){
+      navLinks.classList.remove('open');
+      navToggle.classList.remove('active');
+      navToggle.setAttribute('aria-expanded', false);
+    });
+  });
+
+  var header = document.querySelector('header');
+  window.addEventListener('scroll', function(){
+    header.classList.toggle('scrolled', window.scrollY > 10);
+  }, { passive:true });
+
+  var revealEls = document.querySelectorAll('.reveal');
+  var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced) {
+    revealEls.forEach(function(el){ el.classList.add('is-visible'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold:0.15 });
+    revealEls.forEach(function(el){ io.observe(el); });
+  }
+</script>
+
+</body>
+</html>
